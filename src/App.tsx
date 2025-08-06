@@ -8,9 +8,7 @@ const NAME = getOrSetFakeName();
 
 export default function App() {
   const messages = useQuery(api.chat.getMessages);
-
   const sendMessage = useMutation(api.chat.sendMessage);
-
   const [newMessageText, setNewMessageText] = useState("");
 
   useEffect(() => {
@@ -34,7 +32,6 @@ export default function App() {
           className={message.user === NAME ? "message-mine" : ""}
         >
           <div>{message.user}</div>
-
           <p>{message.body}</p>
         </article>
       ))}
